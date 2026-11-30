@@ -366,10 +366,9 @@ while True:
 #       > counter is reset to 0.
 #       > The loops continue until all task_objects have been compared & any duplicates have been removed from the actual 'all_tasks' list.
 
-# - ⬇️ Claude's suggested solution code for this section (more effecient than mine), with explainer notes:
-
-# The core logic in one sentence: the first time a key appears, the task is kept; any later task with the same key is skipped, 
-# so the original is always spared and only the duplicates are dropped.
+# - ⬇️ Claude's suggested solution code for this section (more effecient than mine, skips counter entirely), with explainer notes:
+#       > The core logic in one sentence: the first time a key appears, the task is kept; any later task with the same key is skipped, 
+#         so the original is always spared and only the duplicates are dropped.
 
 # unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
 # seen = []           #⬅️ Remembers the "fingerprint" (key) of every task already kept
