@@ -354,9 +354,14 @@ while True:
 #[6] The ppurpose of the coded within this 'else' bloc is to remove any duplicate task-objects from the all_tasks list while a 'data.txt' 
 # file has not been created yet & not 'stored_data_tasks' exists; only those recently created.
 # - 1st & outer for-loop 'for task_a in all_tasks[:]:' iterates through copy of actual 'all_tasks' list; both copy & actual list tap into same list-item task objects.
-#   > 'counter' var is set to 0 & will increment by 1 anytime a task object with matching attributes are detected.
-#   > Once counter exceeds 1, the duplicate task-object is removed from the actual 'all_tasks' list.
+#       > 'counter' var is set to 0 & will increment by 1 anytime a task object with matching attributes are detected.
 # - 2nd & inner for-loop iterates through the original & actual 'all_tasks' list, comparing them to the objects in the copy list.
+#       > Using outer 'if-else' logic block to detect whether a task-object is a recurring-task object or not (one-time task-object)
+#       > Nested inner 'if-if' logic blocs to detect whether the attributes of the two task-objects being compared match.
+#           > If attributes match, counter increments by 1 integer point. As long as counter <= 1, it is not a duplicate.
+#       > Once counter exceeds 1, indicating duplicate object, the duplicate task-object is removed from the actual 'all_tasks' list.
+#       > counter is reset to 0.
+#       > The loops continue until all task_objects have been compared & any duplicates have been removed from the actual 'all_tasks' list.
 
 # ⚠️BUG1a FIXED: 'with open(..., mode="w")' should be out of loop otherwise previous line in 'data.txt' will be erased & overwritten by next 
 # task-object everytime the loop runs & the file is opened.
