@@ -259,7 +259,7 @@ while True:
             else:
                 """If currently no stored data tasks exist, & the only task objects are the newly added ones in 'all_tasks'."""
 
-                #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code.
+                #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code. Also see claude's code suggestion.
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
                 for task_a in all_tasks[:]:                                        # Copy list of 'all_tasks'. It retains all of the task objects
                     counter = 0
@@ -327,8 +327,11 @@ while True:
 # - .count() method
 # - enumerate() class
 
+
+#___________________________________________________________📝 All Notes Until Next Line ______________________________________________________________
+
 # NOTE:
-#[1] lambda: a small, unnamed function in a single line, right where you need it, 
+#📝[1] lambda: a small, unnamed function in a single line, right where you need it, 
 # instead of writing a full def block somewhere else in your file and giving it a name.
 #   - Are meant to stay small and disposable.
 #   - Almost always as a quick, throwaway function passed into another function that expects 
@@ -339,19 +342,19 @@ while True:
 #   - You typically don't even store it in a variable; you just write it directly at the spot where 
 #     a function is expected as an argument.
 
-#[2] range(len(my_list)): len() gives you the count (eg 4), and then range() takes that count & converts 
+#📝[2] range(len(my_list)): len() gives you the count (eg 4), and then range() takes that count & converts 
 # it into a sequence of valid indices (0 through 3) — because range(4) always means "give me 4 numbers, starting from 0."
 
-#[3] enumerate(): It does automatically behind the scenes what range(len(my_list)) do.
+#📝[3] enumerate(): It does automatically behind the scenes what range(len(my_list)) do.
 
-#[4] isinstance() is a built-in function that checks whether an object is an instance of a given class (or type). It returns True or False.
+#📝[4] isinstance() is a built-in function that checks whether an object is an instance of a given class (or type). It returns True or False.
 
-#[5] all_tasks[:] is a slice of the whole list, which creates a new list holding the same task objects. The loop walks through that copy, 
+#📝[5] all_tasks[:] is a slice of the whole list, which creates a new list holding the same task objects. The loop walks through that copy, 
 # while all_tasks.remove(task) changes only the original. The copy never shifts, so the loop sees every item.
 # The task objects aren't duplicated, only the list that holds them. Both lists point to the same Task objects, so remove(task) finds 
 # and removes the right one. list(all_tasks) and all_tasks.copy() do the same thing.
 
-#[6] The ppurpose of the coded within this 'else' bloc is to remove any duplicate task-objects from the all_tasks list while a 'data.txt' 
+#📝[6] The ppurpose of the code within this 'else' bloc is to remove any duplicate task-objects from the all_tasks list while a 'data.txt' 
 # file has not been created yet & not 'stored_data_tasks' exists; only those recently created.
 # - 1st & outer for-loop 'for task_a in all_tasks[:]:' iterates through copy of actual 'all_tasks' list; both copy & actual list tap into same list-item task objects.
 #       > 'counter' var is set to 0 & will increment by 1 anytime a task object with matching attributes are detected.
@@ -362,6 +365,32 @@ while True:
 #       > Once counter exceeds 1, indicating duplicate object, the duplicate task-object is removed from the actual 'all_tasks' list.
 #       > counter is reset to 0.
 #       > The loops continue until all task_objects have been compared & any duplicates have been removed from the actual 'all_tasks' list.
+
+# Claude's suggested code for this section:
+
+unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
+seen = []           #⬅️ Remembers the "fingerprint" (key) of every task already kept
+
+for task in all_tasks:   #⬅️ Go through every task in the original list, one at a time
+    key = (isinstance(task, RecurringTask), task.title, task.priority, getattr(task, "frequency", None))
+    #⬆️ Builds a tuple that defines what "the same task" means:
+    #   isinstance(...)               -> True/False, keeps one-time and recurring tasks from matching each other
+    #   task.title, task.priority     -> the attributes that must match to count as a duplicate
+    #   getattr(task, "frequency", None) -> frequency for recurring tasks; None for one-time tasks (no AttributeError)
+
+    if key in seen:   #⬅️ Has a task with this exact key already been kept?
+        print(f"Task '{task.title}' is a duplicate. Not added to data file.")   # Yes: tell the user, and skip it
+    else:             #⬅️ No: this is the first task with this key
+        seen.append(key)             #⬅️ Remember the key so later copies are recognized as duplicates
+        unique_tasks.append(task)    #⬅️ Keep this task in the cleaned list
+
+all_tasks[:] = unique_tasks   # Replace the contents of the ORIGINAL all_tasks list with the cleaned list (same list object, new contents)
+
+file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
+# Calls your helper to write the cleaned list to data.txt; mode="w" overwrites the file so it holds only unique tasks
+
+#________________________________________________________________ Notes end here _________________________________________________________________
+
 
 # ⚠️BUG1a FIXED: 'with open(..., mode="w")' should be out of loop otherwise previous line in 'data.txt' will be erased & overwritten by next 
 # task-object everytime the loop runs & the file is opened.
