@@ -352,7 +352,11 @@ while True:
 # and removes the right one. list(all_tasks) and all_tasks.copy() do the same thing.
 
 #[6] The ppurpose of the coded within this 'else' bloc is to remove any duplicate task-objects from the all_tasks list while a 'data.txt' 
-# file has not been created yet & not 'stored_data_tasks' exists; only those recently created..
+# file has not been created yet & not 'stored_data_tasks' exists; only those recently created.
+# - 1st & outer for-loop 'for task_a in all_tasks[:]:' iterates through copy of actual 'all_tasks' list; both copy & actual list tap into same list-item task objects.
+#   > 'counter' var is set to 0 & will increment by 1 anytime a task object with matching attributes are detected.
+#   > Once counter exceeds 1, the duplicate task-object is removed from the actual 'all_tasks' list.
+# - 2nd & inner for-loop iterates through the original & actual 'all_tasks' list, comparing them to the objects in the copy list.
 
 # ⚠️BUG1a FIXED: 'with open(..., mode="w")' should be out of loop otherwise previous line in 'data.txt' will be erased & overwritten by next 
 # task-object everytime the loop runs & the file is opened.
