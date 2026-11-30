@@ -259,7 +259,7 @@ while True:
             else:
                 """If currently no stored data tasks exist, & the only task objects are the newly added ones in 'all_tasks'."""
 
-                #[6]‼️ I struggled with this section alot, from first outler-loop till the 'break'. See notes for explanation of this code
+                #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code.
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
                 for task_a in all_tasks[:]:                                        # Copy list of 'all_tasks'. It retains all of the task objects
                     counter = 0
@@ -350,6 +350,9 @@ while True:
 # while all_tasks.remove(task) changes only the original. The copy never shifts, so the loop sees every item.
 # The task objects aren't duplicated, only the list that holds them. Both lists point to the same Task objects, so remove(task) finds 
 # and removes the right one. list(all_tasks) and all_tasks.copy() do the same thing.
+
+#[6] The ppurpose of the coded within this 'else' bloc is to remove any duplicate task-objects from the all_tasks list while a 'data.txt' 
+# file has not been created yet & not 'stored_data_tasks' exists; only those recently created..
 
 # ⚠️BUG1a FIXED: 'with open(..., mode="w")' should be out of loop otherwise previous line in 'data.txt' will be erased & overwritten by next 
 # task-object everytime the loop runs & the file is opened.
