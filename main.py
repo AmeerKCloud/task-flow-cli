@@ -259,6 +259,7 @@ while True:
             else:
                 """If currently no stored data tasks exist, & the only task objects are the newly added ones in 'all_tasks'."""
 
+                #[6]‼️ I struggled with this section alot, from first outler-loop till the 'break'. See notes for explanation of this code
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
                 for task_a in all_tasks[:]:                                        # Copy list of 'all_tasks'. It retains all of the task objects
                     counter = 0
@@ -284,10 +285,6 @@ while True:
 
                 file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
                 break
-
-
-
-
 
         else:
             """If length of 'all_tasks' list has not increased from length of 'stored_length' list, 
