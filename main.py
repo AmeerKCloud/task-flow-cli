@@ -258,10 +258,10 @@ while True:
                 break
             else:
                 """If currently no stored data tasks exist, & the only task objects are the newly added ones in 'all_tasks'."""
-                counter = 0
 
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
                 for task_a in all_tasks[:]:                                        # Copy list of 'all_tasks'. It retains all of the task objects
+                    counter = 0
                     for task_b in all_tasks:
                         if isinstance(task_b, RecurringTask):                      # This ensures that only a recurring 'task_b' object is compared.
 
