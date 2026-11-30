@@ -261,12 +261,12 @@ while True:
 
                 #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code. Also see claude's code suggestion.
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
-                for task_a in all_tasks[:]:                                        # Copy list of 'all_tasks'. It retains all of the task objects
+                for task_a in all_tasks[:]:                                        #⬅️ Copy list of 'all_tasks'. It retains all of the task objects
                     counter = 0
                     for task_b in all_tasks:
-                        if isinstance(task_b, RecurringTask):                      # This ensures that only a recurring 'task_b' object is compared.
+                        if isinstance(task_b, RecurringTask):                      #⬅️ This ensures that only a recurring 'task_b' object is compared.
 
-                            if task_a.title == task_b.title and task_a.priority == task_b.priority and getattr(task_a, "frequency", None) == task_b.frequency:      # if 'task_a' object is a non-recurring task object & doesnt have a 'frequency' attribute, then instead of an AttributeError being triggered & ends the program, 'None' is returned, & this condition is false.
+                            if task_a.title == task_b.title and task_a.priority == task_b.priority and getattr(task_a, "frequency", None) == task_b.frequency:      #⬅️ if 'task_a' object is a non-recurring task object & doesnt have a 'frequency' attribute, then instead of an AttributeError being triggered & ends the program, 'None' is returned, & this condition is false.
                                 counter += 1
 
                                 if counter > 1:
