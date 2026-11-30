@@ -366,7 +366,10 @@ while True:
 #       > counter is reset to 0.
 #       > The loops continue until all task_objects have been compared & any duplicates have been removed from the actual 'all_tasks' list.
 
-# Claude's suggested code for this section:
+# - ⬇️ Claude's suggested solution code for this section (more effecient than mine), with explainer notes:
+
+# The core logic in one sentence: the first time a key appears, the task is kept; any later task with the same key is skipped, 
+# so the original is always spared and only the duplicates are dropped.
 
 unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
 seen = []           #⬅️ Remembers the "fingerprint" (key) of every task already kept
@@ -374,9 +377,9 @@ seen = []           #⬅️ Remembers the "fingerprint" (key) of every task alre
 for task in all_tasks:   #⬅️ Go through every task in the original list, one at a time
     key = (isinstance(task, RecurringTask), task.title, task.priority, getattr(task, "frequency", None))
     #⬆️ Builds a tuple that defines what "the same task" means:
-    #   isinstance(...)               -> True/False, keeps one-time and recurring tasks from matching each other
-    #   task.title, task.priority     -> the attributes that must match to count as a duplicate
-    #   getattr(task, "frequency", None) -> frequency for recurring tasks; None for one-time tasks (no AttributeError)
+    #  - isinstance(...)               -> True/False, keeps one-time and recurring tasks from matching each other
+    #  - task.title, task.priority     -> the attributes that must match to count as a duplicate
+    #  - getattr(task, "frequency", None) -> frequency for recurring tasks; None for one-time tasks (no AttributeError)
 
     if key in seen:   #⬅️ Has a task with this exact key already been kept?
         print(f"Task '{task.title}' is a duplicate. Not added to data file.")   # Yes: tell the user, and skip it
@@ -384,10 +387,10 @@ for task in all_tasks:   #⬅️ Go through every task in the original list, one
         seen.append(key)             #⬅️ Remember the key so later copies are recognized as duplicates
         unique_tasks.append(task)    #⬅️ Keep this task in the cleaned list
 
-all_tasks[:] = unique_tasks   # Replace the contents of the ORIGINAL all_tasks list with the cleaned list (same list object, new contents)
+all_tasks[:] = unique_tasks   #⬅️ Replace the contents of the ORIGINAL all_tasks list with the cleaned list (same list object, new contents)
 
 file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
-# Calls your helper to write the cleaned list to data.txt; mode="w" overwrites the file so it holds only unique tasks
+#⬆️ Calls your helper to write the cleaned list to data.txt; mode="w" overwrites the file so it holds only unique tasks
 
 #________________________________________________________________ Notes end here _________________________________________________________________
 
