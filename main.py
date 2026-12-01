@@ -124,7 +124,12 @@ while True:
                     all_tasks.append(one_time_task)
                     break
                 elif task_type == 2:
-                    frequency = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
+                    while True:
+                        frequency = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
+                        if frequency not in ["d", "w"]:
+                            print("Please only enter one of the choices provided.")
+                        else:
+                            break
                     habitual_task = create_task(title = title_input, priority = priority_input, frequency = frequency)
                     all_tasks.append(habitual_task)
                     break
