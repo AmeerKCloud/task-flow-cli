@@ -254,16 +254,16 @@ while True:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
-                                    print(f"A task with those attributes already exists. NOT added to data file")
                                     all_tasks.remove(task)                                                              #[❌]Potetial Bug, see notes. Made changes, needs testing now.
+                                    print(f"A task with those attributes already exists. NOT added to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
                         else:
                             if stored_task.title == task.title and stored_task.priority == task.priority:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
-                                    print(f"A task with those attributes already exists. NOT added to data file")
                                     all_tasks.remove(task)                                                              #[❌]Potetial Bug, see notes. Made changes, needs testing now.
+                                    print(f"A task with those attributes already exists. NOT added to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
 
                     counter = 0                         #⬅️ Counter gets reset to 0 for next iteration.
