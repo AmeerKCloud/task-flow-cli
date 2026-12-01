@@ -293,6 +293,11 @@ while True:
                 file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
                 break
 
+        elif total_completed > already_completed:
+            newly_completed = total_completed - already_completed
+            print(f"You completed {newly_completed} tasks this session.")
+            break
+
         else:
             """If length of 'all_tasks' list has not increased from length of 'stored_length' list, 
             then only rewrite back what already was stored"""
