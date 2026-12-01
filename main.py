@@ -318,11 +318,6 @@ while True:
 
 # Saved to github...
 
-# [❌]Potetial Bug indicated by Claude Code ( Made changes, needs testing now.):
-# Lines 246 and 252 remove items from all_tasks while the loop is iterating over it. Removing from a list mid-loop makes the loop skip 
-# the item right after the removed one, so some duplicates won't be caught. Loop over a copy (for task in all_tasks[:]:) or build a new 
-# list of tasks to keep.
-
 # TODO: Whats left is (✅=fixed/completed, ⚠️=not clear/is it necessary?, ❌=to be fixed/completed):
 # Bugs found by Claude, worst first
 #✅ 1 - Add task crashes every time. main.py line 106 calls validate_input() with only one argument, but the function requires two 
@@ -435,6 +430,11 @@ while True:
 #   > Assign a copy of stored tasks to the all_task list using '.copy()' mthod without altering the original 'stored_data_tasks'.
 #   > stored_data_tasks then only contains what was loaded from the file, so the duplicate check works and a real duplicate won't 
 #     be saved. Marking a task done still works because both lists point to the same task objects.
+
+# ⚠️BUG4 FIXED: Potetial Bug indicated by Claude Code ( Made changes, needs testing now.):
+# Lines 246 and 252 remove items from all_tasks while the loop is iterating over it. Removing from a list mid-loop makes the loop skip 
+# the item right after the removed one, so some duplicates won't be caught. Loop over a copy (for task in all_tasks[:]:) or build a new 
+# list of tasks to keep.
 
 
 #_______________________ Reserve Code 1 ________________________:
