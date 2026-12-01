@@ -254,7 +254,7 @@ while True:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
-                                    all_tasks.remove(task)
+                                    all_tasks.remove(task)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
                                     print(f"A recurring task with those attributes already exists. NOT saved to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
                         else:
@@ -262,7 +262,7 @@ while True:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
-                                    all_tasks.remove(task)
+                                    all_tasks.remove(task)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
                                     print(f"A one-time task with those attributes already exists. NOT saved to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
 
@@ -411,6 +411,8 @@ while True:
 #________________________________________________________________ Notes end here _________________________________________________________________
 
 
+#_______________________________________________________________ 🪲 BUGS & Errors ________________________________________________________________
+
 # ⚠️BUG1a FIXED: 'with open(..., mode="w")' should be out of loop otherwise previous line in 'data.txt' will be erased & overwritten by next 
 # task-object everytime the loop runs & the file is opened.
 # - Solution: open once b4 loop, then every loop writes the new task data line.
@@ -431,9 +433,9 @@ while True:
 #   > stored_data_tasks then only contains what was loaded from the file, so the duplicate check works and a real duplicate won't 
 #     be saved. Marking a task done still works because both lists point to the same task objects.
 
-# ⚠️BUG4 FIXED: Potetial Bug indicated by Claude Code ( Made changes, needs testing now.):
+# ⚠️BUG4 FIXED: Potetial Bug indicated by Claude Code ( Made changes, needs testing now, FIXED & WORKS NOW.):
 # Lines 246 and 252 remove items from all_tasks while the loop is iterating over it. Removing from a list mid-loop makes the loop skip 
-# the item right after the removed one, so some duplicates won't be caught. Loop over a copy (for task in all_tasks[:]:) or build a new 
+# the item right after the removed one, so some duplicates won't be caught. Loop over a throwaway copy (for task in all_tasks[:]:) or build a new 
 # list of tasks to keep.
 
 
