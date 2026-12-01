@@ -240,12 +240,14 @@ while True:
         with open(file="data.txt", mode="w") as f:      #⬅️ Clears file 'data.txt' b4 writing extracted/new data in order to prevent duplicate data.
             pass
 
+        """The code within this 'elif' bloc past this comment is sifting for duplicate task objects via comparing their attributes. 
+        After removing the duplicates, all of the task objects are written to the 'data.txt' file."""
+
         if len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
             if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
                 counter = 0
                 for stored_task in stored_data_tasks:     #⬅️ Uses each already stored task object as standard to compare all task objects in 'all_tasks' list.
                     for task in all_tasks[:]:                   #📝[5] 'all_tasks[:]' creates a new list holding the same task objects. See notes for proper explanation.
-                        """The code within this 2nd 'for-loop' is sifting for duplicate task objects via comparing their attributes."""
                         if isinstance(task, RecurringTask):              #⬅️ 'isinstance(object, class)' function verifies that task object being iterated over is an instance of RecurringTask class & thus contains 'frequency' attribute. If not, then proceeds to the 'else' bloc.
 
                             if stored_task.title == task.title and stored_task.priority == task.priority and getattr(stored_task,"frequency", None) == task.frequency:
