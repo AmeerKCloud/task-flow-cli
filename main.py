@@ -202,7 +202,7 @@ while True:
                         count_down -= 1
 
             if count_down == 0:
-                print("Sorry. No task matching those requirements exists.")
+                print("Sorry. No task matching those attributes exists.")
         else:
             print("You currently have no tasks.")
     elif menu_1_user_choice == 4:
