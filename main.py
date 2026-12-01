@@ -245,13 +245,16 @@ while True:
                 counter = 0
                 for stored_task in stored_data_tasks:     #⬅️ Uses each already stored task object as standard to compare all task objects in 'all_tasks' list.
                     for task in all_tasks[:]:                   #📝[5] 'all_tasks[:]' creates a new list holding the same task objects. See notes for proper explanation.
+                        """The code within this 2nd 'for-loop' is sifting for duplicate task objects via comparing their attributes."""
                         if isinstance(task, RecurringTask):              #⬅️ 'isinstance(object, class)' function verifies that task object being iterated over is an instance of RecurringTask class & thus contains 'frequency' attribute. If not, then proceeds to the 'else' bloc.
 
                             if stored_task.title == task.title and stored_task.priority == task.priority and getattr(stored_task,"frequency", None) == task.frequency:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
+                                    print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
                                     print(f"A task with those attributes already exists. NOT added to data file")
                                     all_tasks.remove(task)                                                              #[❌]Potetial Bug, see notes. Made changes, needs testing now.
+                                    print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
                         else:
                             if stored_task.title == task.title and stored_task.priority == task.priority:
                                 counter += 1
