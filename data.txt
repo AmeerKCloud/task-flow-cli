@@ -4,3 +4,5 @@ one|reading|high|True|
 recurring|flying|low|False|w
 one|larping|medium|False|
 one|skirting|medium|False|
+recurring|sniffing|medium|False|w
+recurring|smiling|medium|False|d
