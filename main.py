@@ -57,7 +57,7 @@ def mark_done():
     return total_completed
 
 
-if os.path.exists("data.txt"):                  #⬅️ Checks for the data files existence; prevents 'FileNotFoundError' on first time program run, b4 any data file created.
+if os.path.exists("data.txt"):                  #⬅️ Checks for the data files existence upon program initiation; prevents 'FileNotFoundError' on first time program run, b4 any data file created.
     with open(file="data.txt") as f:
         for line in f:
             clean_string = line.strip()                 #⬅️ Removes any spaces on either side of, & new lines from, a string.
@@ -78,6 +78,9 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
         for task in stored_data_tasks:
             if task.done == True:
                 mark_done()                         #⬅️ Whatever saved tasks in 'data.txt' have already been marked done as True, when reloaded into program, the 'total_completed' is also reloaded.
+
+        already_completed = total_completed
+        print(f"Total # of tasks already completed: {already_completed}")
 
         all_tasks = stored_data_tasks.copy()        #⬅️ '.copy()' returns a duplicate of the original list being copied & creates new list. Original list not affected by any changes to new list.
         stored_length = len(stored_data_tasks)      #⬅️ This is the total # of all task objects currently read from 'data.txt' file.
