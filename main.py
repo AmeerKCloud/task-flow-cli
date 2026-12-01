@@ -261,7 +261,7 @@ while True:
 
                 #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code. Also see claude's code suggestion.
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
-                for task_a in all_tasks[:]:                                        #⬅️ A throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list.
+                for task_a in all_tasks[:]:                                        #⬅️ 'all_tasks[:]' A throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list.
                     counter = 0
                     for task_b in all_tasks:
                         if isinstance(task_b, RecurringTask):                      #⬅️ This ensures that only a recurring 'task_b' object is compared.
@@ -349,8 +349,9 @@ while True:
 
 #📝[4] isinstance() is a built-in function that checks whether an object is an instance of a given class (or type). It returns True or False.
 
-#📝[5] all_tasks[:] is a slice of the whole list, which creates a new list holding the same task objects. The loop walks through that copy, 
-# while all_tasks.remove(task) changes only the original. The copy never shifts, so the loop sees every item.
+#📝[5] all_tasks[:] is a slice of, or a throwaway Copy list of 'all_tasks'. It retains all of the task objects. 
+# Any changes made to it don't affect the original 'all_tasks' list & vice versa. 
+# The loop walks through that copy, while all_tasks.remove(task) changes only the original. The copy never shifts, so the loop sees every item.
 # The task objects aren't duplicated, only the list that holds them. Both lists point to the same Task objects, so remove(task) finds 
 # and removes the right one. list(all_tasks) and all_tasks.copy() do the same thing.
 
