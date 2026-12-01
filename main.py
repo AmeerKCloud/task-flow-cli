@@ -241,7 +241,7 @@ while True:
             pass
 
         """The code within this 'elif' bloc past this comment is sifting for duplicate task objects via comparing their attributes. 
-        After removing the duplicates, all of the task objects are written to the 'data.txt' file."""
+        After removing the duplicates from the 'all_tasks' list, all of the task objects are written to the 'data.txt' file."""
 
         if len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
             if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
@@ -261,8 +261,10 @@ while True:
                             if stored_task.title == task.title and stored_task.priority == task.priority:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
+                                    print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
                                     print(f"A task with those attributes already exists. NOT added to data file")
                                     all_tasks.remove(task)                                                              #[❌]Potetial Bug, see notes. Made changes, needs testing now.
+                                    print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
 
                     counter = 0                         #⬅️ Counter gets reset to 0 for next iteration.
 
