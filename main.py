@@ -261,7 +261,7 @@ while True:
 
                 #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code. Also see claude's code suggestion.
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
-                for task_a in all_tasks[:]:                                        #⬅️ Copy list of 'all_tasks'. It retains all of the task objects
+                for task_a in all_tasks[:]:                                        #⬅️ A throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list.
                     counter = 0
                     for task_b in all_tasks:
                         if isinstance(task_b, RecurringTask):                      #⬅️ This ensures that only a recurring 'task_b' object is compared.
