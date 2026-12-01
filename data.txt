@@ -1,2 +1,4 @@
 one|reading|medium|False|
 recurring|writing|low|False|d
+one|reading|high|False|d
+recurring|flying|low|False|w
