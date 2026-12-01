@@ -253,18 +253,18 @@ while True:
                             if stored_task.title == task.title and stored_task.priority == task.priority and getattr(stored_task,"frequency", None) == task.frequency:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
-                                    print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
+                                    print(f"\nCurrent amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
                                     all_tasks.remove(task)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
                                     print(f"A recurring task with those attributes already exists. NOT saved to data file")
-                                    print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
+                                    print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
                         else:
                             if stored_task.title == task.title and stored_task.priority == task.priority:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
-                                    print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
+                                    print(f"\nCurrent amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
                                     all_tasks.remove(task)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
                                     print(f"A one-time task with those attributes already exists. NOT saved to data file")
-                                    print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
+                                    print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
 
                     counter = 0                         #⬅️ Counter gets reset to 0 for next iteration.
 
