@@ -254,7 +254,7 @@ while True:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
-                                    all_tasks.remove(task)                                                              #[❌]Potetial Bug, see notes. Made changes, needs testing now.
+                                    all_tasks.remove(task)
                                     print(f"A recurring task with those attributes already exists. NOT saved to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
                         else:
@@ -262,7 +262,7 @@ while True:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")
-                                    all_tasks.remove(task)                                                              #[❌]Potetial Bug, see notes. Made changes, needs testing now.
+                                    all_tasks.remove(task)
                                     print(f"A one-time task with those attributes already exists. NOT saved to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")
 
