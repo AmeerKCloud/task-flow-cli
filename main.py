@@ -332,11 +332,12 @@ while True:
 #     with a KeyError. A hand-edited bad priority such as urgent crashes the sort the same way.
 #✅ 7 - Blank task titles are accepted.
 #⚠️ 8 - A blank frequency on a recurring task silently creates a one-time task. Frequency x is also accepted and shows as "unknown".
+#           > Nothing wrong with it defaulting to a one-time task if frequency is left blank.
 #✅ 9 - Mark done gives poor feedback. It prints no confirmation and no "not found" message. It also marks every task that shares the title.
 #✅ 10 - "No new changes made." prints even when you marked tasks done, although those changes are saved.
 #✅ 11 - Duplicate titles are handled inconsistently. A new task matching a stored title shows in your list all session, then is silently 
 #      dropped on exit. Two new tasks with the same title both get saved.
-#❌ 12 - create_task() raises a KeyError if priority is omitted, although its docstring says it falls back to the default.
+#✅ 12 - create_task() raises a KeyError if priority is omitted, although its docstring says it falls back to the default.
 
 # IMPORTANT: Concepts I need to expand on/ practice more:
 # - lambda

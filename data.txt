@@ -2,3 +2,5 @@ one|reading|medium|False|
 recurring|writing|low|False|d
 one|reading|high|True|
 recurring|flying|low|False|w
+one|larping|medium|False|
+one|skirting|medium|False|
