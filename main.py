@@ -294,6 +294,8 @@ while True:
                 break
 
         elif total_completed > already_completed:
+            """This 'elif' bloc only executes if the # of total tasks completed increased from previous tally of already_completed tasks."""
+            file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
             newly_completed = total_completed - already_completed
             print(f"You completed {newly_completed} tasks this session.")
             break
