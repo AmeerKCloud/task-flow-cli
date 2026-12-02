@@ -60,7 +60,7 @@ def mark_done():
 if os.path.exists("data.txt"):                  #⬅️ Checks for the data files existence upon program initiation; prevents 'FileNotFoundError' on first time program run, b4 any data file created.
     with open(file="data.txt") as f:
         for line in f:
-            clean_string = line.strip()                 #⬅️ Removes any spaces on either side of, & new lines from, a string.
+            clean_string = line.strip()                 #⬅️ Removes any spaces on either side of, & new lines from, a string extracted from lines of data within file.
 
             if clean_string == "":                      #⬅️ If the line in clean_string is a blank line (which causes error, program crashes), then skip that line, move on to next line.
                 continue
