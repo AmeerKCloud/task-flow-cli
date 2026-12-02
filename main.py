@@ -431,7 +431,10 @@ while True:
 # file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
 # #⬆️ Calls your helper to write the cleaned list to data.txt; mode="w" overwrites the file so it holds only unique tasks
 
-#📝[6]
+#📝[6] How the lines work together
+# - strip() runs first on purpose. A blank line is "\n" before stripping, which isn't equal to "", so the blank check only works after the newline is removed.
+# - Both continue statements go back to the top of the for loop. Neither one stops the loop, so loading carries on with the remaining lines.
+# - The len(string_list) != 5 check comes after split() because the field count only exists once the line has been split. It is the optional guard. The blank-line check alone fixes the crash.
 
 #________________________________________________________________ Notes end here _________________________________________________________________
 
