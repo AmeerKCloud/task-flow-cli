@@ -58,6 +58,10 @@ def mark_done():
 
 
 if os.path.exists("data.txt"):                  #⬅️ Checks for the data files existence upon program initiation; prevents 'FileNotFoundError' on first time program run, b4 any data file created.
+    
+    """The code within this 'if-else' statement is all to do with reading
+    & reloading already saved/stored data from a 'data.txt' file."""
+    
     with open(file="data.txt") as f:
         for line in f:
             clean_string = line.strip()                 #⬅️ Removes any spaces on either side of, & new lines from, a string extracted from lines of data within file. A error-causing blank line becomes "".
@@ -70,7 +74,7 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
             if len(string_list) != 5:                   #⬅️ Every valid line has exactly 5 fields (marker, title, priority, done, frequency). If one doesnt, then this 'if' sttmnt is True.
                 continue                                #⬅️ Skip damaged lines instead of crashing on a missing field
 
-            
+            #⬇️ The rest of my existing code continues from here: build a Task or RecurringTask from string_list.
 
             if string_list[0] == "one":
                 if string_list[3] == "True":
