@@ -61,18 +61,19 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
     
     """The code within this 'if-else' statement is all to do with reading
     & reloading already saved/stored data from a 'data.txt' file."""
-    
+
     with open(file="data.txt") as f:
-        for line in f:
-            clean_string = line.strip()                 #⬅️ Removes any spaces on either side of, & new lines from, a string extracted from lines of data within file. A error-causing blank line becomes "".
+        for line in f:                                  #⬅️ Loop over the file one line at a time; each line is a string ending in "\n". See 📝[6] in notes section for deep explanation.
 
-            if clean_string == "":                      #⬅️ If the line in clean_string is a blank line (which causes error, program crashes)...
-                continue                                #⬅️ ...then skip that line using 'continue', move on to loop next line.
+            clean_string = line.strip()                 #⬅️📝[6] Removes any spaces on either side of, & new lines from, a string extracted from lines of data within file. A error-causing blank line becomes "".
 
-            string_list = clean_string.split("|")       #⬅️ Splits a single string line into a several string text-fields at a given character() here '|'), excludes '|', now 'string_list' is a list of all these strings.
+            if clean_string == "":                      #⬅️📝[6] If the line in clean_string is a blank line (which causes error, program crashes)...
+                continue                                #⬅️📝[6] ...then skip that line using 'continue', move on to loop next line.
+
+            string_list = clean_string.split("|")       #⬅️📝[6] Splits a single string line into a several string text-fields at a given character() here '|'), excludes '|', now 'string_list' is a list of all these strings.
             
-            if len(string_list) != 5:                   #⬅️ Every valid line has exactly 5 fields (marker, title, priority, done, frequency). If one doesnt, then this 'if' sttmnt is True.
-                continue                                #⬅️ Skip damaged lines instead of crashing on a missing field
+            if len(string_list) != 5:                   #⬅️📝[6] Every valid line has exactly 5 fields (marker, title, priority, done, frequency). If one doesnt, then this 'if' sttmnt is True.
+                continue                                #⬅️📝[6] Skip damaged lines instead of crashing on a missing field
 
             #⬇️ The rest of my existing code continues from here: build a Task or RecurringTask from string_list.
 
@@ -429,6 +430,8 @@ while True:
 
 # file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
 # #⬆️ Calls your helper to write the cleaned list to data.txt; mode="w" overwrites the file so it holds only unique tasks
+
+#📝[6]
 
 #________________________________________________________________ Notes end here _________________________________________________________________
 
