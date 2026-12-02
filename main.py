@@ -65,7 +65,13 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
             if clean_string == "":                      #⬅️ If the line in clean_string is a blank line (which causes error, program crashes)...
                 continue                                #⬅️ ...then skip that line using 'continue', move on to loop next line.
 
-            string_list = clean_string.split("|")       #⬅️ Splits a single string line into a several string text-fields at a given character, here '|', excludes '|', now 'string_list' is a list of all these strings.
+            string_list = clean_string.split("|")       #⬅️ Splits a single string line into a several string text-fields at a given character() here '|'), excludes '|', now 'string_list' is a list of all these strings.
+            
+            if len(string_list) != 5:                   #⬅️ Every valid line has exactly 5 fields (marker, title, priority, done, frequency). If one doesnt, then this 'if' sttmnt is True.
+                continue                                #⬅️ Skip damaged lines instead of crashing on a missing field
+
+            
+
             if string_list[0] == "one":
                 if string_list[3] == "True":
                     one_time_task = Task(title=string_list[1], priority=string_list[2], done=True)
