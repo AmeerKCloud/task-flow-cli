@@ -62,8 +62,8 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
         for line in f:
             clean_string = line.strip()                 #⬅️ Removes any spaces on either side of, & new lines from, a string extracted from lines of data within file.
 
-            if clean_string == "":                      #⬅️ If the line in clean_string is a blank line (which causes error, program crashes), then skip that line, move on to next line.
-                continue
+            if clean_string == "":                      #⬅️ If the line in clean_string is a blank line (which causes error, program crashes)...
+                continue                                #⬅️ ...then skip that line using 'continue', move on to loop next line.
 
             string_list = clean_string.split("|")       #⬅️ Splits a string into a several strings list at a given character, here '|'.
             if string_list[0] == "one":
