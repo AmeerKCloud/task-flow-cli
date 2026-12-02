@@ -94,7 +94,7 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
                 mark_done()                         #⬅️ Whatever saved tasks in 'data.txt' have already been marked done as True, when reloaded into program, the 'total_completed' is also reloaded.
 
         already_completed = total_completed
-        print(f"Total # of tasks already completed: {already_completed}")
+        print(f"Total # of tasks already completed: {already_completed}")       #⬅️🧪 For testing purposes, delete in final code.
 
         all_tasks = stored_data_tasks.copy()        #⬅️ '.copy()' returns a duplicate of the original list being copied & creates new list. Original list not affected by any changes to new list.
         stored_length = len(stored_data_tasks)      #⬅️ This is the total # of all task objects currently read from 'data.txt' file.
