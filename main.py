@@ -433,7 +433,14 @@ while True:
 
 #📝[6] How the lines work together
 # - strip() runs first on purpose. A blank line is "\n" before stripping, which isn't equal to "", so the blank check only works after the newline is removed.
-# - Both continue statements go back to the top of the for loop. Neither one stops the loop, so loading carries on with the remaining lines.
+# - Both 'continue' statements go back to the top of the for loop. Neither one stops the loop, so loading carries on with the remaining lines.
+#   > 'continue' means "stop working on this line of the file and go straight to the next one."
+#       > A for loop runs its indented block once per line. When Python reaches continue, it abandons the rest of the block
+#         for that pass and returns to the top of the loop, where it picks up the next line. The loop itself keeps running.
+#       > For a normal line, the if is False, 'continue' never runs, and the line is processed as usual.
+#       > For a blank line, the if is True and 'continue' runs. Everything below it is skipped for that line, including split() 
+#         and the string_list[3] lookup that was crashing. Python then fetches the next line.
+#       > So the blank line gets thrown away, and the remaining tasks still load.
 # - The len(string_list) != 5 check comes after split() because the field count only exists once the line has been split. It is the optional guard. The blank-line check alone fixes the crash.
 
 #________________________________________________________________ Notes end here _________________________________________________________________
