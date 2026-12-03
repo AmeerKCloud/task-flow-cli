@@ -347,7 +347,7 @@ while True:
 #✅ 3 - "Return to main menu" doesn't work in the sort submenu. Choosing option 3 prints the list sorted lowest to highest and keeps 
 #     you in the menu. The only way out is closing the program.
 #✅ 4 - "Return to main menu" doesn't work in the stats menu either. Option 4 has no branch, so the menu just re-prompts.
-#⚠️ 5 - A blank line in data.txt crashes startup with an IndexError.
+#✅ 5 - A blank line in data.txt crashes startup with an IndexError.
 #           > This is a file-reading related potential bug.
 #✅ 6 - A title containing | corrupts the save file. I saved a task titled a|b. It reloaded with priority b, and sorting then crashed 
 #     with a KeyError. A hand-edited bad priority such as urgent crashes the sort the same way.
