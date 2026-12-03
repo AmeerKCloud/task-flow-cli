@@ -101,6 +101,7 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
         stored_length = len(stored_data_tasks)      #⬅️ This is the total # of all task objects currently read from 'data.txt' file.
 else:
     stored_length = 0
+    already_completed = 0
 
 #⬇️ Part 2 — Menu & User Interaction: 4. Build while loop menu that keeps running until user exits [While Loop]
 while True:
@@ -263,7 +264,10 @@ while True:
         """The code within this 'elif' bloc past this comment is sifting for duplicate task objects via comparing their attributes. 
         After removing the duplicates from the 'all_tasks' list, all of the task objects are written to the 'data.txt' file."""
 
-        if len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
+        if not all_tasks:
+            print("You currently have no tasks.")
+
+        elif len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
             if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
                 counter = 0
                 for stored_task in stored_data_tasks:     #⬅️ Uses each already stored task object as standard to compare all task objects in 'all_tasks' list.
