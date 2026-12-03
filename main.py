@@ -204,10 +204,11 @@ while True:
         if all_tasks:
             title_input = input("Enter task title:\n").lower().strip()
             priority_input = input("Enter one of the following (low/medium/high priority):\n").lower().strip()
-            frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
             count_down = len(all_tasks)
+
             for task in all_tasks:
-                if frequency_input:
+                if task.frequency:
+                    frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
                     if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
                         if task.done == False:
                             task.done = True
