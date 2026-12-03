@@ -258,7 +258,7 @@ while True:
 
     elif menu_1_user_choice == 5:
 
-        if os.path.exists(path="data.txt")
+        if os.path.exists(path="data.txt"):
             with open(file="data.txt", mode="w") as f:      #⬅️ Clears file 'data.txt' b4 writing extracted/new data in order to prevent duplicate data.
                 pass
 
