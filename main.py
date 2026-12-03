@@ -217,8 +217,10 @@ while True:
                             task.done = True
                             mark_done()
                             print(f"Hurray! 🥳 You just completed the following task Title: {task.title}, Priority: {task.priority}, Frequency: {task.frequency}! 🎉")
+                            break
                         else:
-                            print(f"You've already completed this task.")
+                            print(f"You've already completed a task with these attributes.")
+                            break
                     else:
                         count_down -= 1         #⬅️ If the task doesnt match, counter counts down.
                 else:
