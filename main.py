@@ -208,7 +208,7 @@ while True:
                 priority_input = "medium"
             count_down = len(all_tasks)
 
-            for task in all_tasks:
+            for task in all_tasks:                        #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Test 2 c what i mean.
                 if hasattr(task, "frequency"):
                     print(task.frequency)
                     frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
