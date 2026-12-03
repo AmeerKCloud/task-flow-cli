@@ -258,8 +258,9 @@ while True:
 
     elif menu_1_user_choice == 5:
 
-        with open(file="data.txt", mode="w") as f:      #⬅️ Clears file 'data.txt' b4 writing extracted/new data in order to prevent duplicate data.
-            pass
+        if os.path.exists(path="data.txt")
+            with open(file="data.txt", mode="w") as f:      #⬅️ Clears file 'data.txt' b4 writing extracted/new data in order to prevent duplicate data.
+                pass
 
         """The code within this 'elif' bloc past this comment is sifting for duplicate task objects via comparing their attributes. 
         After removing the duplicates from the 'all_tasks' list, all of the task objects are written to the 'data.txt' file."""
