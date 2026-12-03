@@ -208,6 +208,7 @@ while True:
 
             for task in all_tasks:
                 if hasattr(task, "frequency"):
+                    print(task.frequency)
                     frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
                     if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
                         if task.done == False:
