@@ -204,6 +204,8 @@ while True:
         if all_tasks:
             title_input = input("Enter task title:\n").lower().strip()
             priority_input = input("Enter one of the following (low/medium/high priority):\n").lower().strip()
+            if priority_input == "":
+                priority_input = "medium"
             count_down = len(all_tasks)
 
             for task in all_tasks:
