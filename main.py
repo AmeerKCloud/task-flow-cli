@@ -268,6 +268,7 @@ while True:
         if not all_tasks:
             """If the program is running for the 1st time, & data.txt file doesn't exist, & user didn't creat any task objects; this 'if' sttmnt is triggered."""
             print("You currently have no tasks.")
+            break
 
         elif len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
             if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
