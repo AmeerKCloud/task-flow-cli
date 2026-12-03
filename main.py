@@ -265,6 +265,7 @@ while True:
         After removing the duplicates from the 'all_tasks' list, all of the task objects are written to the 'data.txt' file."""
 
         if not all_tasks:
+            """If the program is running for the 1st time, & data.txt file doesn't exist, & user didn't creat any task objects; this 'if' sttmnt is triggered."""
             print("You currently have no tasks.")
 
         elif len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
@@ -325,7 +326,8 @@ while True:
                 break
 
         elif total_completed > already_completed:
-            """This 'elif' bloc only executes if the # of total tasks completed increased from previous tally of already_completed tasks."""
+            """This 'elif' bloc only executes if the # of total tasks completed increased from previous tally of already_completed tasks.
+            No new tasks need to have been created. Only their completion attribute changes."""
             file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
             newly_completed = total_completed - already_completed
             print(f"You completed {newly_completed} tasks this session.")
