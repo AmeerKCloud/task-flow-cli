@@ -207,11 +207,8 @@ while True:
             priority_input = input("Enter one of the following (low/medium/high priority):\n").lower().strip()
             if priority_input == "":
                 priority_input = "medium"
+            frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
             count_down = len(all_tasks)
-
-            is_recurring = input("Is this a recurring task? type Y or N:\n").lower().strip()
-            if is_recurring == "y":
-                frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
 
             
             for task in all_tasks:               #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Test 2 c what i mean.
@@ -235,13 +232,14 @@ while True:
                             task.done = True
                             mark_done()
                             print(f"Hurray! 🥳 You just completed the following task Title:{task.title}, Priority: {task.priority}, Frequency: one time task! 🎉")
+                            break
                         else:
                             print(f"You've already completed this task.")
+                            break
                     else:
                         count_down -= 1
-
-            if count_down == 0:
-                print("Sorry. No task matching those attributes exists.")
+                if count_down == 0:
+                    print("Sorry. No task matching those attributes exists.")
         else:
             print("You currently have no tasks.")
     elif menu_1_user_choice == 4:
