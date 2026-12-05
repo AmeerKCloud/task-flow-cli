@@ -200,6 +200,7 @@ while True:
                     break
         else:
             print("You currently have no tasks to show.")
+
     elif menu_1_user_choice == 3:
         if all_tasks:
             title_input = input("Enter task title:\n").lower().strip()
@@ -208,7 +209,8 @@ while True:
                 priority_input = "medium"
             count_down = len(all_tasks)
 
-            for task in all_tasks:                        #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Test 2 c what i mean.
+            
+            for task in all_tasks:               #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Test 2 c what i mean.
                 if hasattr(task, "frequency"):
                     print(task.frequency)
                     frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
