@@ -209,11 +209,14 @@ while True:
                 priority_input = "medium"
             count_down = len(all_tasks)
 
+            is_recurring = input("Is this a recurring task? type Y or N:\n").lower().strip()
+            if is_recurring == "y":
+                frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
+
             
             for task in all_tasks:               #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Test 2 c what i mean.
                 if hasattr(task, "frequency"):
                     print(task.frequency)
-                    frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
                     if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
                         if task.done == False:
                             task.done = True
