@@ -211,7 +211,7 @@ while True:
             count_down = len(all_tasks)
 
             
-            for task in all_tasks:               #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Test 2 c what i mean.
+            for task in all_tasks:               #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Fixed??? Test
                 if hasattr(task, "frequency"):
                     print(task.frequency)
                     if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
