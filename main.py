@@ -204,10 +204,10 @@ while True:
     elif menu_1_user_choice == 3:
         if all_tasks:
             title_input = input("Enter task title:\n").lower().strip()
-            priority_input = input("Enter one of the following (low/medium/high priority):\n").lower().strip()
+            priority_input = input("Enter one of the following (low/medium/high priority):\n").lower()
             if priority_input == "":
                 priority_input = "medium"
-            frequency_input = input("Enter 'D' for Daily, or 'W' for Weekly:\n").lower().strip()
+            frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip()
             count_down = len(all_tasks)
 
             
