@@ -22,6 +22,10 @@ def validate_priority(priority):
     else:
         return False
 
+def clean_title(title):
+    cleaned_title = title.lower().strip()
+    return cleaned_title
+
 def create_task(**kwargs):                                                  #⬅️ [1]'**kwargs' explained, see notes.
     """Builds a Task or RecurringTask from keyword arguments based on if 
     'frequency' argument is detected.

@@ -18,7 +18,7 @@
 
 
 from tasks import Task, RecurringTask
-from task_utils import PrintMenu, create_task, filter_tasks, sort_priority, get_stats, format_task_line, print_task, shuffle_tasks, validate_input, validate_priority, file_handling
+from task_utils import PrintMenu, clean_title, create_task, filter_tasks, sort_priority, get_stats, format_task_line, print_task, shuffle_tasks, validate_input, validate_priority, file_handling
 import os
 
 print_menus = PrintMenu()
@@ -373,10 +373,6 @@ while True:
 #           > Nothing wrong with it defaulting to a one-time task if frequency is left blank.
 #           > 🪲 Frequency x is also accepted and shows as "unknown". ✅ This has been fixed.
 #✅ 9 - Mark done gives poor feedback. It prints no confirmation and no "not found" message. It also marks every task that shares the title.
-    # New problems the fixes introduced
-    #✅ > Crash on exit on a first run. With no data.txt and no tasks, exiting raises NameError: already_completed. The variable is only defined inside the if os.path.exists(...) block, so the else branch needs it too. This is the first test on the list (first run, no file), so re-running the list after each fix would have caught it.
-    #✅ > Crash in mark done. If you type a frequency for a one-time task, you get AttributeError: 'Task' object has no attribute 'frequency'. The and chain evaluates task.frequency on a plain Task.
-    #✅ > Blank priority doesn't match. A task added with a blank priority is stored as medium, but marking it done with a blank priority says "No task matching those attributes."
 #✅ 10 - "No new changes made." prints even when you marked tasks done, although those changes are saved.
 #✅ 11 - Duplicate titles are handled inconsistently. A new task matching a stored title shows in your list all session, then is silently 
 #      dropped on exit. Two new tasks with the same title both get saved.
@@ -386,6 +382,11 @@ while True:
 #               > In this case the key would be 'priority' & the value would be whatever the user enters into it.
 #               > But if the user enter no value, then this can cause program to crash with 'KeyError'
 #           > priority = kwargs.pop("priority", "") ⬅️✅ Corrected, "" as default value for key 'priority' so program doesn't crash.
+
+    # New problems the fixes introduced (all fixed now)
+    #✅ > Crash on exit on a first run. With no data.txt and no tasks, exiting raises NameError: already_completed. The variable is only defined inside the if os.path.exists(...) block, so the else branch needs it too. This is the first test on the list (first run, no file), so re-running the list after each fix would have caught it.
+    #✅ > Crash in mark done. If you type a frequency for a one-time task, you get AttributeError: 'Task' object has no attribute 'frequency'. The and chain evaluates task.frequency on a plain Task.
+    #✅ > Blank priority doesn't match. A task added with a blank priority is stored as medium, but marking it done with a blank priority says "No task matching those attributes."
 
 # IMPORTANT: Concepts I need to expand on/ practice more:
 # - lambda
