@@ -381,6 +381,11 @@ while True:
 #✅ 11 - Duplicate titles are handled inconsistently. A new task matching a stored title shows in your list all session, then is silently 
 #      dropped on exit. Two new tasks with the same title both get saved.
 #✅ 12 - create_task() raises a KeyError if priority is omitted, although its docstring says it falls back to the default.
+#           > priority = kwargs.pop("priority") ⬅️ This was the potential bug waiting to happen: missing a default value for key 'priority' incase 'priority' wouldn't have one, causing program to crash with 'KeyError'.
+#               > Remember that '**kwargs' turns any keyword argument into a dict with key-value pairs.
+#               > In this case the key would be 'priority' & the value would be whatever the user enters into it.
+#               > But if the user enter no value, then this can cause program to crash with 'KeyError'
+#           > priority = kwargs.pop("priority", "") ⬅️✅ Corrected, "" as default value for key 'priority' so program doesn't crash.
 
 # IMPORTANT: Concepts I need to expand on/ practice more:
 # - lambda
