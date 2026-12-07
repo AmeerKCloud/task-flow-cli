@@ -118,7 +118,7 @@ while True:
         if len(all_tasks) < 20:
 
             #⬇️ Part 2 — Menu & User Interaction: 6. Use input() to collect task title, priority, and frequency. [User Inputs]
-            title_input = input("Enter task title:\n").lower().strip()
+            title_input = clean_title(input("Enter task title:\n"))
             if not title_input or '|' in title_input:
                 print("Cannot leave task title field blank or use '|' in title. Try again.")
                 continue
