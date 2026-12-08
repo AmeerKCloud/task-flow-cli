@@ -79,7 +79,7 @@ def sort_tasks(tasks, key_func, reverse=False):
 def verify_priority_int(priority):
     """"""
     for key in PRIORITY_WEIGHTS:
-        if priority == key:
+        if PRIORITY_WEIGHTS[priority]:
             if isinstance(PRIORITY_WEIGHTS[key], int):
                 return PRIORITY_WEIGHTS[key]
             else:
