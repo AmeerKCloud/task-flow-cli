@@ -82,6 +82,8 @@ def verify_priority_int(priority):
         if priority == key:
             if isinstance(PRIORITY_WEIGHTS[key], int):
                 return PRIORITY_WEIGHTS[key]
+            else:
+                print(f"Type ERROR! {priority} has a non-integer weight.")
 
 verify_priority_int()
 
