@@ -79,7 +79,7 @@ def sort_tasks(tasks, key_func, reverse=False):
 def verify_priority_int(priority):
     """Returns the integer weight for a priority and raises an error if the weight isn't an int."""
 
-    weight = PRIORITY_WEIGHTS[priority]          #⬅️ look it up once
+    weight = PRIORITY_WEIGHTS[priority]          #⬅️ look it up once. No need for a 'for-loop' to cycle through dict keys.
 
     if isinstance(weight, int):
         return weight
