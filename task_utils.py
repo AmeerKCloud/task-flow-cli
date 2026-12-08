@@ -76,6 +76,15 @@ def sort_tasks(tasks, key_func, reverse=False):
     """Accepts a function (e.g. lambda t: PRIORITY_WEIGHTS[t.priority]) to sort by."""
     return sorted(tasks, key=key_func, reverse=reverse)
 
+def verify_priority_int(priority):
+    """"""
+    for key in PRIORITY_WEIGHTS:
+        if priority == key:
+            if isinstance(PRIORITY_WEIGHTS[key], int):
+                return PRIORITY_WEIGHTS[key]
+
+verify_priority_int()
+
 def sort_priority(**kwargs):
     """Returns a list in either highest-to-lowest priority (or the opposite) 
     order of task objects based on their priority attribute."""
