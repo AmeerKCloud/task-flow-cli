@@ -79,10 +79,11 @@ def sort_tasks(tasks, key_func, reverse=False):
 def verify_priority_int(priority):
     """Returns the integer weight for a priority and raises an error if the weight isn't an int."""
 
-    if isinstance(PRIORITY_WEIGHTS[priority], int):
-        return PRIORITY_WEIGHTS[priority]
-    else:
-        raise TypeError(f"Type ERROR! {priority} has a non-integer weight.")
+    weight = PRIORITY_WEIGHTS[priority]          #⬅️ look it up once
+
+    if isinstance(weight, int):
+        return weight
+    raise TypeError(f"The weight for '{priority}' should be an int, but it is a {type(weight).__name__}.")
 
 def sort_priority(**kwargs):
     """Returns a list in either highest-to-lowest priority (or the opposite) 
