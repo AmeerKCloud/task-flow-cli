@@ -83,7 +83,7 @@ def verify_priority_int(priority):
 
     if isinstance(weight, int):
         return weight
-    raise TypeError(f"The weight for '{priority}' should be an int, but it is a {type(weight).__name__}.")
+    raise TypeError(f"The weight for '{priority}' should be an int, but it is a {type(weight).__name__}.")  #⬅️ The error message names the actual type. type(weight).__name__gives text such as str, so a bad weight reads "the weight for 'high' should be an int, but it is a str."
 
 def sort_priority(**kwargs):
     """Returns a list in either highest-to-lowest priority (or the opposite) 
