@@ -396,7 +396,7 @@ while True:
 #✅ - random_motivational_quote() is never called.
 #✅ - Task.mark_done() is never used, since task.done is set directly.
 #✅ - The 20-task limit is hardcoded instead of using MAX_TASKS.
-# - There's no try/except FileNotFoundError, since you used os.path.exists.
+#⚠️ - There's no try/except FileNotFoundError, since you used os.path.exists.           ⬅️ Optional. I didn't use this technique. But see Claudes version where it is used.
 #✅ - The README is out of date: it omits tasks.py.
 
 
