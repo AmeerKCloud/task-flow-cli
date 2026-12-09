@@ -389,7 +389,7 @@ while True:
     #✅ > Blank priority doesn't match. A task added with a blank priority is stored as medium, but marking it done with a blank priority says "No task matching those attributes."
 
 # TODO: Still short of the spec
-# - Items 27 and 28 (int-check on the priority weight, printing primitive types) aren't implemented.    ⬅️❌ Currently here. Related to menu_2 in main.py & sort_priority() in task_utils
+#✅ - Items 27 and 28 (int-check on the priority weight, printing primitive types) aren't implemented.    ⬅️RESOLVED. Related to menu_2 in main.py & sort_priority() in task_utils
 # - random_motivational_quote() is never called.
 # - Task.mark_done() is never used, since task.done is set directly.
 # - The 20-task limit is hardcoded instead of using MAX_TASKS.
