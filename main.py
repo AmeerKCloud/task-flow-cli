@@ -218,7 +218,8 @@ while True:
                         if task.done == False:
                             task.done = True
                             mark_done()
-                            print(f"Hurray! 🥳 You just completed the following task Title: {task.title}, Priority: {task.priority}, Frequency: {task.frequency}! 🎉")
+                            print(f"Hurray! 🥳 You just completed the following task Title: {task.title}, Priority: {task.priority}, Frequency: {task.frequency}! 🎉\n")
+                            random_motivational_quote()
                             break
                         else:
                             print(f"You've already completed a task with these attributes.")
@@ -231,7 +232,8 @@ while True:
                         if task.done == False:
                             task.done = True
                             mark_done()
-                            print(f"Hurray! 🥳 You just completed the following task Title:{task.title}, Priority: {task.priority}, Frequency: one time task! 🎉")
+                            print(f"Hurray! 🥳 You just completed the following task Title:{task.title}, Priority: {task.priority}, Frequency: one time task! 🎉\n")
+                            random_motivational_quote()
                             break
                         else:
                             print(f"You've already completed this task.")
