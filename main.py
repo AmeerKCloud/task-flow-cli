@@ -23,7 +23,7 @@ import os
 
 print_menus = PrintMenu()
 
-MAX_TASKS = 20      #⬅️ Blocks "Add task" once the 'all_tasks' list is full
+MAX_TASKS = 20      #⬅️ Blocks "Add task" once the 'all_tasks' list is twenty task-object list-items full
 
 #⬇️ Loads & holds all tasks currently stored within 'data.txt'.
 stored_data_tasks = []
@@ -115,7 +115,7 @@ while True:
         continue                       #⬅️ 'continue': if False, skip everything below, go re-print the menu and ask again
     elif menu_1_user_choice == 1:
 
-        if len(all_tasks) < 20:
+        if len(all_tasks) < MAX_TASKS:
 
             #⬇️ Part 2 — Menu & User Interaction: 6. Use input() to collect task title, priority, and frequency. [User Inputs]
             title_input = clean_title(input("Enter task title:\n"))
@@ -394,7 +394,7 @@ while True:
 # TODO: Still short of the spec
 #✅ - Items 27 and 28 (int-check on the priority weight, printing primitive types) aren't implemented.    ⬅️RESOLVED. Related to menu_2 in main.py & sort_priority() in task_utils
 #✅ - random_motivational_quote() is never called.
-# - Task.mark_done() is never used, since task.done is set directly.
+#✅ - Task.mark_done() is never used, since task.done is set directly.
 # - The 20-task limit is hardcoded instead of using MAX_TASKS.
 # - There's no try/except FileNotFoundError, since you used os.path.exists.
 # - The README is out of date: it omits tasks.py.
