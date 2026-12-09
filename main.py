@@ -18,7 +18,7 @@
 
 
 from tasks import Task, RecurringTask
-from task_utils import PrintMenu, clean_title, create_task, filter_tasks, sort_priority, get_stats, format_task_line, print_task, shuffle_tasks, validate_input, validate_priority, file_handling
+from task_utils import PrintMenu, clean_title, create_task, filter_tasks, sort_priority, get_stats, format_task_line, print_task, shuffle_tasks, validate_input, validate_priority, file_handling, random_motivational_quote
 import os
 
 print_menus = PrintMenu()
@@ -341,7 +341,8 @@ while True:
             No new tasks need to have been created. Only their completion attribute changes."""
             file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
             newly_completed = total_completed - already_completed
-            print(f"You completed {newly_completed} tasks this session.")
+            print(f"You completed {newly_completed} tasks this session.\n")
+            random_motivational_quote()
             break
 
         else:
