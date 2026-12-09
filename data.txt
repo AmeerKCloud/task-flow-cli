@@ -1,5 +1,5 @@
-recurring|flying|low|False|w
-one|reading|medium|False|
 recurring|writing|low|False|d
 one|surfing|medium|False|
 one|x|medium|False|
+one|reading|medium|True|
+recurring|flying|low|False|w
