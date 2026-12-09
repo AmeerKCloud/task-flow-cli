@@ -395,7 +395,7 @@ while True:
 #✅ - Items 27 and 28 (int-check on the priority weight, printing primitive types) aren't implemented.    ⬅️RESOLVED. Related to menu_2 in main.py & sort_priority() in task_utils
 #✅ - random_motivational_quote() is never called.
 #✅ - Task.mark_done() is never used, since task.done is set directly.
-# - The 20-task limit is hardcoded instead of using MAX_TASKS.
+#✅ - The 20-task limit is hardcoded instead of using MAX_TASKS.
 # - There's no try/except FileNotFoundError, since you used os.path.exists.
 # - The README is out of date: it omits tasks.py.
 
