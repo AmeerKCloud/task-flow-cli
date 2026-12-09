@@ -46,7 +46,7 @@ def print_summary(all_tasks):
     print(f"Your streak score: {streak_score}")
     print(f"Is amount completed even? {is_even}")
 
-def mark_done():
+def total_marked_done():
     """
     Increments 'total_completed' every time a task is marked done.
     Accumulates & tracks total # of tasks completed over the life 
@@ -92,7 +92,7 @@ if os.path.exists("data.txt"):                  #⬅️ Checks for the data file
 
         for task in stored_data_tasks:
             if task.done == True:
-                mark_done()                         #⬅️ Whatever saved tasks in 'data.txt' have already been marked done as True, when reloaded into program, the 'total_completed' is also reloaded.
+                total_marked_done()                         #⬅️ Whatever saved tasks in 'data.txt' have already been marked done as True, when reloaded into program, the 'total_completed' is also reloaded.
 
         already_completed = total_completed                                     #⬅️ 'already_completed' contains the total # of tasks stored in data.txt that are already marks done.
         print(f"Total # of tasks already completed: {already_completed}")       #⬅️🧪 For testing purposes, delete in final code.
@@ -216,8 +216,8 @@ while True:
                     print(task.frequency)
                     if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
                         if task.done == False:
-                            task.done = True
-                            mark_done()
+                            task.mark_done()
+                            total_marked_done()
                             print(f"Hurray! 🥳 You just completed the following task Title: {task.title}, Priority: {task.priority}, Frequency: {task.frequency}! 🎉\n")
                             random_motivational_quote()
                             break
@@ -230,8 +230,8 @@ while True:
                     """This 'else' should target task objects without a 'frequency'' attribute if user chooses to leave the frequency field empty."""
                     if task.title == title_input and task.priority == priority_input:
                         if task.done == False:
-                            task.done = True
-                            mark_done()
+                            task.mark_done()
+                            total_marked_done()
                             print(f"Hurray! 🥳 You just completed the following task Title:{task.title}, Priority: {task.priority}, Frequency: one time task! 🎉\n")
                             random_motivational_quote()
                             break
@@ -393,7 +393,7 @@ while True:
 
 # TODO: Still short of the spec
 #✅ - Items 27 and 28 (int-check on the priority weight, printing primitive types) aren't implemented.    ⬅️RESOLVED. Related to menu_2 in main.py & sort_priority() in task_utils
-# - random_motivational_quote() is never called.
+#✅ - random_motivational_quote() is never called.
 # - Task.mark_done() is never used, since task.done is set directly.
 # - The 20-task limit is hardcoded instead of using MAX_TASKS.
 # - There's no try/except FileNotFoundError, since you used os.path.exists.
