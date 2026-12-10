@@ -211,7 +211,7 @@ while True:
             count_down = len(all_tasks)
 
             
-            for task in all_tasks:               #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Fixed??? Test
+            for task in all_tasks:
                 if hasattr(task, "frequency"):
                     print(task.frequency)             #⬅️🧪 For testing purposes; delete in final version.
                     if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
@@ -255,15 +255,45 @@ while True:
                 elif view_stat_type == 1:
                     print_summary(all_tasks=all_tasks)
                 elif view_stat_type == 2:
-                    if all_tasks:
-                        title_input = input("Enter task title:\n").lower().strip()
-                        priority_input = input("Enter one of the following (low/medium/high priority):\n").lower()
-                        if priority_input == "":
-                            priority_input = "medium"
-                        frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip()
-                        count_down = len(all_tasks)
-                    else:
-                        print("You currently have no tasks.")
+                    title_input = input("Enter task title:\n").lower().strip()
+                    priority_input = input("Enter one of the following (low/medium/high priority):\n").lower()
+                    if priority_input == "":
+                        priority_input = "medium"
+                    frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip()
+                    count_down = len(all_tasks)
+
+                    for task in all_tasks:
+                        if hasattr(task, "frequency"):
+                            print(task.frequency)             #⬅️🧪 For testing purposes; delete in final version.
+                            if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
+                                if task.done == False:
+                                    task.mark_done()
+                                    total_marked_done()
+                                    print(f"Hurray! 🥳 You just completed the following task Title: {task.title}, Priority: {task.priority}, Frequency: {task.frequency}! 🎉\n")
+                                    random_motivational_quote()
+                                    break
+                                else:
+                                    print(f"You've already completed a task with these attributes.")
+                                    break
+                            else:
+                                count_down -= 1         #⬅️ If the task doesnt match, counter counts down.
+                        else:
+                            """This 'else' should target task objects without a 'frequency'' attribute if user chooses to leave the frequency field empty."""
+                            if task.title == title_input and task.priority == priority_input:
+                                if task.done == False:
+                                    task.mark_done()
+                                    total_marked_done()
+                                    print(f"Hurray! 🥳 You just completed the following task Title:{task.title}, Priority: {task.priority}, Frequency: one time task! 🎉\n")
+                                    random_motivational_quote()
+                                    break
+                                else:
+                                    print(f"You've already completed this task.")
+                                    break
+                            else:
+                                count_down -= 1
+                        if count_down == 0:
+                            print("Sorry. No task matching those attributes exists.")
+
                 elif view_stat_type == 3:
                     incomplete_tasks = filter_tasks(tasks=all_tasks)
                     for index, task in enumerate(incomplete_tasks[:3]):              #⬅️ Accesses & prints ur next 3 incomplete tasks. Starts @ 0, counts upwards until 3, excluding 3.
