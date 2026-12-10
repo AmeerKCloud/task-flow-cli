@@ -41,13 +41,13 @@ def print_all_tasks_summary(all_tasks):
 
     completed_count, percent_done, streak_score, is_even = get_stats(all_tasks=all_tasks)   #⬅️ 'is_even' contains bool True or False based on if amount_completed is even or ordd num.
 
-    print(f"# of tasks completed: {completed_count}")
+    print(f"\n# of tasks completed: {completed_count}")
     print(f"Percentage completed: {percent_done}")
     print(f"Your streak score: {streak_score}")
     print(f"Is amount completed even? {is_even}")
 
 def print_single_task_summary(task):
-    print(f"Title:    {task.title}   ({type(task.title)})")
+    print(f"\nTitle:    {task.title}   ({type(task.title)})")
     print(f"Done:     {task.done}    ({type(task.done)})")
     print(f"Weight:   {PRIORITY_WEIGHTS[task.priority]}        ({type(PRIORITY_WEIGHTS[task.priority])})")
 
