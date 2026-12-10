@@ -162,7 +162,7 @@ class PrintMenu:
         self.menu_1a_choices_numbered = [1,2]
         self.menu_2_choices_numbered = [1,2,3,4,5,6]
         self.menu_2a_choices_numbered = [1,2,3]
-        self.menu_3_choices_numbered = [1,2,3,4]
+        self.menu_3_choices_numbered = [1,2,3,4,5]
 
     #⬇️ Part 7 — Functions Review: 22. All functions without parameters.
     def menu_1(self):
@@ -207,7 +207,7 @@ class PrintMenu:
         print("""
         === ⭐ ===
         1. View summary of all tasks
-        2. View stats of specific task
+        2. View details of specific task
         3. View your next 3 tasks
         4. View your last 5 completed tasks
         5. Return to main menu
