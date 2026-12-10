@@ -315,21 +315,22 @@ while True:
 #📝[5] 'all_tasks[:]' Creates a throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list & vice versa. See notes for proper explanation.
 
         elif len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
-            unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
-            seen = []           #⬅️ Remembers the "fingerprint" (key) of every task already kept
+            if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
+                unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
+                seen = []           #⬅️ Remembers the "fingerprint" (key) of every task already kept
 
-            for task in all_tasks:   #⬅️ Go through every task in the original list, one at a time
-                key = (isinstance(task, RecurringTask), task.title, task.priority, getattr(task, "frequency", None))
-                #⬆️ Builds a tuple that defines what "the same task" means:
-                #  - isinstance(...)               -> True/False, keeps one-time and recurring tasks from matching each other
-                #  - task.title, task.priority     -> the attributes that must match to count as a duplicate
-                #  - getattr(task, "frequency", None) -> frequency for recurring tasks; None for one-time tasks (no AttributeError)
+                for task in all_tasks:   #⬅️ Go through every task in the original list, one at a time
+                    key = (isinstance(task, RecurringTask), task.title, task.priority, getattr(task, "frequency", None))
+                    #⬆️ Builds a tuple that defines what "the same task" means:
+                    #  - isinstance(...)               -> True/False, keeps one-time and recurring tasks from matching each other
+                    #  - task.title, task.priority     -> the attributes that must match to count as a duplicate
+                    #  - getattr(task, "frequency", None) -> frequency for recurring tasks; None for one-time tasks (no AttributeError)
 
-                if key in seen:   #⬅️ Has a task with this exact key already been kept?
-                    print(f"Task '{task.title}' is a duplicate. Not added to data file.")   # Yes: tell the user, and skip it
-                else:             #⬅️ No: this is the first task with this key
-                    seen.append(key)             #⬅️ Remember the key so later copies are recognized as duplicates
-                    unique_tasks.append(task)    #⬅️ Keep this task in the cleaned list
+                    if key in seen:   #⬅️ Has a task with this exact key already been kept?
+                        print(f"Task '{task.title}' is a duplicate. Not added to data file.")   # Yes: tell the user, and skip it
+                    else:             #⬅️ No: this is the first task with this key
+                        seen.append(key)             #⬅️ Remember the key so later copies are recognized as duplicates
+                        unique_tasks.append(task)    #⬅️ Keep this task in the cleaned list
 
                 all_tasks[:] = unique_tasks   #⬅️ Replace the contents of the ORIGINAL all_tasks list with the cleaned list (same list object, new contents)
 
