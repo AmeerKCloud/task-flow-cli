@@ -47,9 +47,9 @@ def print_all_tasks_summary(all_tasks):
     print(f"Is amount completed even? {is_even}")
 
 def print_single_task_summary(task):
-    print(f"\nTitle:    {task.title}   ({type(task.title)})")
-    print(f"Done:     {task.done}    ({type(task.done)})")
-    print(f"Weight:   {PRIORITY_WEIGHTS[task.priority]}        ({type(PRIORITY_WEIGHTS[task.priority])})")
+    print(f"\nTitle:    {task.title}   ({type(task.title).__name__})")      #⬅️'.__name__ an attribute which provides only the name of the data-type without any '<class 'str'>'.
+    print(f"Done:     {task.done}    ({type(task.done).__name__})")
+    print(f"Weight:   {PRIORITY_WEIGHTS[task.priority]}        ({type(PRIORITY_WEIGHTS[task.priority]).__name__})")
 
 def total_marked_done():
     """
