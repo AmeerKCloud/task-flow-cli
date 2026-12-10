@@ -49,7 +49,7 @@ def print_all_tasks_summary(all_tasks):
 def print_single_task_summary(task):
     print(f"Title:    {task.title}   ({type(task.title)})")
     print(f"Done:     {task.done}    ({type(task.done)})")
-    print(f"")
+    print(f"Weight:   2        (int)")
 
 def total_marked_done():
     """
