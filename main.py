@@ -426,15 +426,20 @@ while True:
 #✅ - random_motivational_quote() is never called.
 #✅ - Task.mark_done() is never used, since task.done is set directly.
 #✅ - The 20-task limit is hardcoded instead of using MAX_TASKS.
-#⚠️ - There's no try/except FileNotFoundError, since you used os.path.exists.           ⬅️ Optional. I didn't use this technique. But see Claudes version where it is used.
+#⚠️ - There's no try/except FileNotFoundError, since you used os.path.exists.       ⬅️ Optional. I didn't use this technique. But see Claudes version where it is used.
 #✅ - The README is out of date: it omits tasks.py.
 
 
 
 # IMPORTANT: Concepts I need to expand on/ practice more:
 # - lambda
+# - **kwargs
+# - args
 # - .count() method
 # - enumerate() class
+# - isinstance()        > returns True or False is specific obj is an instance of specific class.
+# - hasattr()           > Checks to see if a class obj has a specific attribute.
+# - getattr()           > Retrieves said attribute value of class obj.
 
 
 #___________________________________________________________📝 All Notes Until Next Line ______________________________________________________________
