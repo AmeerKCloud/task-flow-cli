@@ -316,24 +316,44 @@ while True:
             if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
                 counter = 0
                 for stored_task in stored_data_tasks:     #⬅️ Uses each already stored task object as standard to compare all task objects in 'all_tasks' list.
-                    for task in all_tasks[:]:                   #📝[5] 'all_tasks[:]' Creates a throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list & vice versa. See notes for proper explanation.
-                        if isinstance(task, RecurringTask):              #⬅️ 'isinstance(object, class)' function verifies that task object being iterated over is an instance of RecurringTask class & thus contains 'frequency' attribute. If not, then proceeds to the 'else' bloc.
+                    for task_a in all_tasks[:]:                   #📝[5] 'all_tasks[:]' Creates a throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list & vice versa. See notes for proper explanation.
+                        if isinstance(task_a, RecurringTask):              #⬅️ 'isinstance(object, class)' function verifies that task object being iterated over is an instance of RecurringTask class & thus contains 'frequency' attribute. If not, then proceeds to the 'else' bloc.
 
-                            if stored_task.title == task.title and stored_task.priority == task.priority and getattr(stored_task,"frequency", None) == task.frequency:
+                            if stored_task.title == task_a.title and stored_task.priority == task_a.priority and getattr(stored_task,"frequency", None) == task_a.frequency:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
-                                    all_tasks.remove(task)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
+                                    all_tasks.remove(task_a)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
                                     print(f"A recurring task with those attributes already exists. NOT saved to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
                         else:
-                            if stored_task.title == task.title and stored_task.priority == task.priority:
+                            if stored_task.title == task_a.title and stored_task.priority == task_a.priority:
                                 counter += 1
                                 if counter > 1:                                                            #⬅️ If counter exceeds 1 means there's duplicate of task object, remove it.
                                     print(f"\nCurrent amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
-                                    all_tasks.remove(task)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
+                                    all_tasks.remove(task_a)                                                                      #🪲BUG4: FIXED, see bugs section of notes.
                                     print(f"A one-time task with those attributes already exists. NOT saved to data file")
                                     print(f"\nPost-removal amount of total tasks: {len(all_tasks)}")  #⬅️🧪 For testing purposes; delete in final version.
+
+                        for task_b in all_tasks:
+                            if isinstance(task_b, RecurringTask):                      #⬅️ This ensures that only a recurring 'task_b' object is compared.
+    
+                                if task_a.title == task_b.title and task_a.priority == task_b.priority and getattr(task_a, "frequency", None) == task_b.frequency:      #⬅️ if 'task_a' object is a non-recurring task object & doesnt have a 'frequency' attribute, then instead of an AttributeError being triggered & ends the program, 'None' is returned, & this condition is false.
+                                    counter += 1
+    
+                                    if counter > 1:
+                                        all_tasks.remove(task_b)
+                                        counter = 0
+                                        print(f"Task '{task_b.title}' is a duplicate. Not added to data file.")
+    
+                            else:
+                                if task_a.title == task_b.title and task_a.priority == task_b.priority:
+                                    counter += 1
+    
+                                    if counter > 1:
+                                        all_tasks.remove(task_b)
+                                        counter = 0
+                                        print(f"Task '{task_b.title}' is a duplicate. Not added to data file.")
 
                     counter = 0                         #⬅️ Counter gets reset to 0 for next iteration.
 
