@@ -434,6 +434,10 @@ while True:
 #✅ - Item 28 isn't implemented. The spec asks for "a summary showing the primitive type of at least 3 pieces of task data," and nothing in the code prints types. Your log marks it ✅ because of item 27, which you did finish. The easiest place is the "View summary" screen: print type() of a task's title, its done flag, and a priority weight.
 # - The stray print(task.frequency) on line 216 shows to users. Marking any task done prints a lone d or w first. That's debug code and has to go.
 # - Duplicate new tasks are still saved when stored data exists (details below). This is optional but worth fixing.
+#   > Half fixed, and my last review missed this. Duplicates are caught when there's no data file and when a new task 
+#     matches a stored one. But if stored data exists and you add two identical new tasks, both get saved. I only tested 
+#     that case with no data file. The loop that compares stored tasks against everything else never compares new tasks to 
+#     each other. The seen-list version in your notes handles every case in one pass.
 
 # IMPORTANT: Concepts I need to expand on/ practice more:
 # - lambda
