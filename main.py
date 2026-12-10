@@ -212,7 +212,7 @@ while True:
             priority_input = input("Enter one of the following (low/medium/high priority):\n").lower()
             if priority_input == "":
                 priority_input = "medium"
-            frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip()
+            frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip() #⬅️ 'O' not provided choice, doesnt match, loop moves onto 1-time task.
             count_down = len(all_tasks)
 
             
@@ -265,6 +265,9 @@ while True:
                     if priority_input == "":
                         priority_input = "medium"
                     frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip()
+
+                    if frequency_input not in ["d", "w"]:
+                        frequency_input = ""
 
                     found = False                                         #⬅️ Tracks whether any task matched
 
