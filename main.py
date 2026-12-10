@@ -35,7 +35,7 @@ total_completed = 0         #⬅️ Tally of total number of tasks completed any
 
 #⬇️ Main 'main.py' program from here onwards:
 
-def print_summary(all_tasks):
+def print_all_tasks_summary(all_tasks):
     """Recieves the 'all_tasks' list; calculates & prints the # & % 
     of tasks completed from the current list of task objects as well as the odd or even."""
 
@@ -45,6 +45,11 @@ def print_summary(all_tasks):
     print(f"Percentage completed: {percent_done}")
     print(f"Your streak score: {streak_score}")
     print(f"Is amount completed even? {is_even}")
+
+def print_single_task_summary(task):
+    print(f"")
+    print(f"")
+    print(f"")
 
 def total_marked_done():
     """
@@ -253,46 +258,28 @@ while True:
                 if view_stat_type == False:
                     continue
                 elif view_stat_type == 1:
-                    print_summary(all_tasks=all_tasks)
+                    print_all_tasks_summary(all_tasks=all_tasks)
                 elif view_stat_type == 2:
                     title_input = input("Enter task title:\n").lower().strip()
                     priority_input = input("Enter one of the following (low/medium/high priority):\n").lower()
                     if priority_input == "":
                         priority_input = "medium"
                     frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip()
-                    count_down = len(all_tasks)
+
+                    found = False                                         #⬅️ Tracks whether any task matched
 
                     for task in all_tasks:
-                        if hasattr(task, "frequency"):
-                            print(task.frequency)             #⬅️🧪 For testing purposes; delete in final version.
-                            if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
-                                if task.done == False:
-                                    task.mark_done()
-                                    total_marked_done()
-                                    print(f"Hurray! 🥳 You just completed the following task Title: {task.title}, Priority: {task.priority}, Frequency: {task.frequency}! 🎉\n")
-                                    random_motivational_quote()
-                                    break
-                                else:
-                                    print(f"You've already completed a task with these attributes.")
-                                    break
-                            else:
-                                count_down -= 1         #⬅️ If the task doesnt match, counter counts down.
-                        else:
-                            """This 'else' should target task objects without a 'frequency'' attribute if user chooses to leave the frequency field empty."""
-                            if task.title == title_input and task.priority == priority_input:
-                                if task.done == False:
-                                    task.mark_done()
-                                    total_marked_done()
-                                    print(f"Hurray! 🥳 You just completed the following task Title:{task.title}, Priority: {task.priority}, Frequency: one time task! 🎉\n")
-                                    random_motivational_quote()
-                                    break
-                                else:
-                                    print(f"You've already completed this task.")
-                                    break
-                            else:
-                                count_down -= 1
-                        if count_down == 0:
-                            print("Sorry. No task matching those attributes exists.")
+                        task_frequency = getattr(task, "frequency", "")   #⬅️ "" for one-time tasks
+
+                        if task.title == title_input and task.priority == priority_input and task_frequency == frequency_input:
+                            found = True
+
+                            print_single_task_summary(task=task)
+
+                            break                                         #⬅️ Stop once the matching task is handled
+
+                    if not found:                                         #⬅️ Runs only after checking every task
+                        print("Sorry. No task matching those attributes exists.")
 
                 elif view_stat_type == 3:
                     incomplete_tasks = filter_tasks(tasks=all_tasks)
