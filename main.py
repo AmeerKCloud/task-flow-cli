@@ -298,7 +298,7 @@ while True:
         else:
             print("You currently have no tasks.")
 
-    elif menu_1_user_choice == 5:
+    elif menu_1_user_choice == 5:                   #⬅️ This choice exits the program; saves any newly created task objects, saves reloaded ones, or none if none were created.
 
         if os.path.exists(path="data.txt"):
             with open(file="data.txt", mode="w") as f:      #⬅️ Clears file 'data.txt' b4 writing extracted/new data in order to prevent duplicate data.
@@ -438,6 +438,29 @@ while True:
 #     matches a stored one. But if stored data exists and you add two identical new tasks, both get saved. I only tested 
 #     that case with no data file. The loop that compares stored tasks against everything else never compares new tasks to 
 #     each other. The seen-list version in your notes handles every case in one pass.
+
+# Smaller leftovers (none are blockers)
+# Mark done: the priority prompt uses .lower() without .strip(), so medium with a trailing space finds no match.
+# The completion message shows Frequency: w instead of weekly.
+# Adding a task and marking another done in one session prints no "completed this session" line. The data is saved correctly.
+# Item 21's literal try/except FileNotFoundError isn't used. Your os.path.exists() handles the first-run case and works, and your validate_input() already demonstrates try/except. It's your call, as you decided.
+# Requirements
+
+# 27 of 28 items are done. Item 28 is the only miss. Items 26 (clean_title) and 21 deviate slightly from the wording but meet their purpose.
+
+# The final copy
+# Do the cleanup in a copy and keep your annotated version, since the notes are a useful study record.
+
+# Remove from the copy
+# Debug prints on lines 98, 216, 294, 297, 302, 305.
+# The TODO block, the bug log, the notes, and Reserve Code 1–3 (about 40% of the file is comments).
+# practice_main.py, __pycache__, and your test data.txt. Put data.txt in .gitignore, since the program creates it.
+
+# Keep or add
+# Short docstrings. clean_title, random_motivational_quote, and shuffle_tasks have none.
+# The README, which now lists tasks.py. Adding a "how to run" line would help.
+
+# Run the checklist once more on the cleaned copy, since deleting lines is where accidental breakage happens.
 
 # IMPORTANT: Concepts I need to expand on/ practice more:
 # - lambda
