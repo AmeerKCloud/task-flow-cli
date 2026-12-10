@@ -18,7 +18,7 @@
 
 
 from tasks import Task, RecurringTask
-from task_utils import PrintMenu, clean_title, create_task, filter_tasks, sort_priority, get_stats, format_task_line, print_task, shuffle_tasks, validate_input, validate_priority, file_handling, random_motivational_quote
+from task_utils import PrintMenu, PRIORITY_WEIGHTS, clean_title, create_task, filter_tasks, sort_priority, get_stats, format_task_line, print_task, shuffle_tasks, validate_input, validate_priority, file_handling, random_motivational_quote
 import os
 
 print_menus = PrintMenu()
@@ -49,7 +49,7 @@ def print_all_tasks_summary(all_tasks):
 def print_single_task_summary(task):
     print(f"Title:    {task.title}   ({type(task.title)})")
     print(f"Done:     {task.done}    ({type(task.done)})")
-    print(f"Weight:   2        (int)")
+    print(f"Weight:   {PRIORITY_WEIGHTS[task.priority]}        ({type(PRIORITY_WEIGHTS[task.priority])})")
 
 def total_marked_done():
     """
