@@ -47,8 +47,8 @@ def print_all_tasks_summary(all_tasks):
     print(f"Is amount completed even? {is_even}")
 
 def print_single_task_summary(task):
-    print(f"")
-    print(f"")
+    print(f"Title:    {task.title}   ({type(task.title)})")
+    print(f"Done:     {task.done}    ({type(task.done)})")
     print(f"")
 
 def total_marked_done():
