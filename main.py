@@ -213,7 +213,7 @@ while True:
             
             for task in all_tasks:               #‼️ Currently here. This loop keeps running even if user doesnt want it to after marking one task as completed. Fixed??? Test
                 if hasattr(task, "frequency"):
-                    print(task.frequency)
+                    print(task.frequency)             #⬅️🧪 For testing purposes; delete in final version.
                     if task.title == title_input and task.priority == priority_input and task.frequency == frequency_input:
                         if task.done == False:
                             task.mark_done()
