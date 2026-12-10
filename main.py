@@ -255,10 +255,20 @@ while True:
                 elif view_stat_type == 1:
                     print_summary(all_tasks=all_tasks)
                 elif view_stat_type == 2:
+                    if all_tasks:
+                        title_input = input("Enter task title:\n").lower().strip()
+                        priority_input = input("Enter one of the following (low/medium/high priority):\n").lower()
+                        if priority_input == "":
+                            priority_input = "medium"
+                        frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip()
+                        count_down = len(all_tasks)
+                    else:
+                        print("You currently have no tasks.")
+                elif view_stat_type == 3:
                     incomplete_tasks = filter_tasks(tasks=all_tasks)
                     for index, task in enumerate(incomplete_tasks[:3]):              #⬅️ Accesses & prints ur next 3 incomplete tasks. Starts @ 0, counts upwards until 3, excluding 3.
                         print(format_task_line(task=task, task_index=index))
-                elif view_stat_type == 3:
+                elif view_stat_type == 4:
                     completed_tasks = filter_tasks(tasks=all_tasks, done=True)
                     for index, task in enumerate(completed_tasks[-5:]):              #⬅️ Accesses & prints ur last 5 completed tasks. Counts down backwads -5 from the end of list.
                         print(format_task_line(task=task, task_index=index))

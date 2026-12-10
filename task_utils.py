@@ -177,7 +177,7 @@ class PrintMenu:
         """)
 
     def menu_1a(self):
-        """The main menu."""
+        """One time or recurring task?."""
         print("Task type — (1) One-time or (2) Recurring")
 
     def menu_2(self):
@@ -207,9 +207,10 @@ class PrintMenu:
         print("""
         === ⭐ ===
         1. View summary of all tasks
-        2. View your next 3 tasks
-        3. View your last 5 completed tasks
-        4. Return to main menu
+        2. View stats of specific task
+        3. View your next 3 tasks
+        4. View your last 5 completed tasks
+        5. Return to main menu
         """)
 
 
