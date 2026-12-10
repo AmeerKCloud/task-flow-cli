@@ -277,6 +277,7 @@ while True:
                         if task.title == title_input and task.priority == priority_input and task_frequency == frequency_input:
                             found = True
 
+                            #⬇️ Part 8  — Strings, Types, Integers: 28. Print a summary showing the primitive type of at least 3 different pieces of task data.
                             print_single_task_summary(task=task)
 
                             break                                         #⬅️ Stop once the matching task is handled
@@ -421,7 +422,7 @@ while True:
     #✅ > Crash in mark done. If you type a frequency for a one-time task, you get AttributeError: 'Task' object has no attribute 'frequency'. The and chain evaluates task.frequency on a plain Task.
     #✅ > Blank priority doesn't match. A task added with a blank priority is stored as medium, but marking it done with a blank priority says "No task matching those attributes."
 
-# TODO: Still short of the spec
+# TODO: phase 2: Still short of the spec
 #✅ - Items 27 and 28 (int-check on the priority weight, printing primitive types) aren't implemented.    ⬅️RESOLVED. Related to menu_2 in main.py & sort_priority() in task_utils
 #✅ - random_motivational_quote() is never called.
 #✅ - Task.mark_done() is never used, since task.done is set directly.
@@ -429,7 +430,10 @@ while True:
 #⚠️ - There's no try/except FileNotFoundError, since you used os.path.exists.       ⬅️ Optional. I didn't use this technique. But see Claudes version where it is used.
 #✅ - The README is out of date: it omits tasks.py.
 
-
+# TODO: PHASE 3 Fix three things first, then make the final copy.
+#✅ - Item 28 isn't implemented. The spec asks for "a summary showing the primitive type of at least 3 pieces of task data," and nothing in the code prints types. Your log marks it ✅ because of item 27, which you did finish. The easiest place is the "View summary" screen: print type() of a task's title, its done flag, and a priority weight.
+# - The stray print(task.frequency) on line 216 shows to users. Marking any task done prints a lone d or w first. That's debug code and has to go.
+# - Duplicate new tasks are still saved when stored data exists (details below). This is optional but worth fixing.
 
 # IMPORTANT: Concepts I need to expand on/ practice more:
 # - lambda
