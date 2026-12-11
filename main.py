@@ -312,8 +312,6 @@ while True:
             print("You currently have no tasks.")
             break
 
-#📝[5] 'all_tasks[:]' Creates a throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list & vice versa. See notes for proper explanation.
-
         elif len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
             if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
                 unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
@@ -341,7 +339,7 @@ while True:
 
                 #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code. Also see claude's code suggestion.
                 #⬇️ For a task object 'task_a' in the copy all_tasks list:
-                for task_a in all_tasks[:]:                                        #⬅️ 'all_tasks[:]' A throwaway Copy list of 'all_tasks'. It retains all of the task objects. Any changes made to it don't affect the original 'all_tasks' list.
+                for task_a in all_tasks[:]: 
                     counter = 0
                     for task_b in all_tasks:
                         if isinstance(task_b, RecurringTask):                      #⬅️ This ensures that only a recurring 'task_b' object is compared.
