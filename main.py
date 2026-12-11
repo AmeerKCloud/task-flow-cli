@@ -313,56 +313,26 @@ while True:
             break
 
         elif len(all_tasks) > stored_length:                #⬅️ If the length of all_tasks is greater than the length of stored_tasks, this means new tasks were added.
-            if stored_data_tasks:                         #⬅️ If the stored_data_tasks is NOT an empty list.
-                unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
-                seen = []           #⬅️ Remembers the "fingerprint" (key) of every task already kept
+            unique_tasks = []   #⬅️ New list that will hold only the first copy of each task
+            seen = []           #⬅️ Remembers the "fingerprint" (key) of every task already kept
 
-                for task in all_tasks:   #⬅️ Go through every task in the original list, one at a time
-                    key = (isinstance(task, RecurringTask), task.title, task.priority, getattr(task, "frequency", None))
-                    #⬆️ Builds a tuple that defines what "the same task" means:
-                    #  - isinstance(...)               -> True/False, keeps one-time and recurring tasks from matching each other
-                    #  - task.title, task.priority     -> the attributes that must match to count as a duplicate
-                    #  - getattr(task, "frequency", None) -> frequency for recurring tasks; None for one-time tasks (no AttributeError)
+            for task in all_tasks:   #⬅️ Go through every task in the original list, one at a time
+                key = (isinstance(task, RecurringTask), task.title, task.priority, getattr(task, "frequency", None))
+                #⬆️ Builds a tuple that defines what "the same task" means:
+                #  - isinstance(...)               -> True/False, keeps one-time and recurring tasks from matching each other
+                #  - task.title, task.priority     -> the attributes that must match to count as a duplicate
+                #  - getattr(task, "frequency", None) -> frequency for recurring tasks; None for one-time tasks (no AttributeError)
 
-                    if key in seen:   #⬅️ Has a task with this exact key already been kept?
-                        print(f"Task '{task.title}' is a duplicate. Not added to data file.")   # Yes: tell the user, and skip it
-                    else:             #⬅️ No: this is the first task with this key
-                        seen.append(key)             #⬅️ Remember the key so later copies are recognized as duplicates
-                        unique_tasks.append(task)    #⬅️ Keep this task in the cleaned list
+                if key in seen:   #⬅️ Has a task with this exact key already been kept?
+                    print(f"Task '{task.title}' is a duplicate. Not added to data file.")   # Yes: tell the user, and skip it
+                else:             #⬅️ No: this is the first task with this key
+                    seen.append(key)             #⬅️ Remember the key so later copies are recognized as duplicates
+                    unique_tasks.append(task)    #⬅️ Keep this task in the cleaned list
 
-                all_tasks[:] = unique_tasks   #⬅️ Replace the contents of the ORIGINAL all_tasks list with the cleaned list (same list object, new contents)
+            all_tasks[:] = unique_tasks   #⬅️ Replace the contents of the ORIGINAL all_tasks list with the cleaned list (same list object, new contents)
 
-                file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
-                break
-            else:
-                """If currently no stored data tasks exist, & the only task objects are the newly added ones in 'all_tasks'."""
-
-                #[6]📝‼️ I struggled with this section alot, from first outler-loop till the 'break' sttmnt. See notes for explanation of this code. Also see claude's code suggestion.
-                #⬇️ For a task object 'task_a' in the copy all_tasks list:
-                for task_a in all_tasks[:]: 
-                    counter = 0
-                    for task_b in all_tasks:
-                        if isinstance(task_b, RecurringTask):                      #⬅️ This ensures that only a recurring 'task_b' object is compared.
-
-                            if task_a.title == task_b.title and task_a.priority == task_b.priority and getattr(task_a, "frequency", None) == task_b.frequency:      #⬅️ if 'task_a' object is a non-recurring task object & doesnt have a 'frequency' attribute, then instead of an AttributeError being triggered & ends the program, 'None' is returned, & this condition is false.
-                                counter += 1
-
-                                if counter > 1:
-                                    all_tasks.remove(task_b)
-                                    counter = 0
-                                    print(f"Task '{task_b.title}' is a duplicate. Not added to data file.")
-
-                        else:
-                            if task_a.title == task_b.title and task_a.priority == task_b.priority:
-                                counter += 1
-
-                                if counter > 1:
-                                    all_tasks.remove(task_b)
-                                    counter = 0
-                                    print(f"Task '{task_b.title}' is a duplicate. Not added to data file.")
-
-                file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
-                break
+            file_handling(file_name="data.txt", task_list=all_tasks, task_class=RecurringTask, mode="w")
+            break
 
         elif total_completed > already_completed:
             """This 'elif' bloc only executes if the # of total tasks completed increased from previous tally of already_completed tasks.
