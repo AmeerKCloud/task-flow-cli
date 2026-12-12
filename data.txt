@@ -1,2 +1,3 @@
 one|reading|medium|False|
 recurring|reading|medium|False|d
+one|writing|low|False|
