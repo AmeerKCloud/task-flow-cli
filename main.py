@@ -209,7 +209,7 @@ while True:
     elif menu_1_user_choice == 3:
         if all_tasks:
             title_input = input("Enter task title:\n").lower().strip()
-            priority_input = input("Enter one of the following (low/medium/high priority):\n").lower().strip
+            priority_input = input("Enter one of the following (low/medium/high priority):\n").lower().strip()
             if priority_input == "":
                 priority_input = "medium"
             frequency_input = input("Enter 'D' for Daily, 'W' for Weekly, or 'O' for one-time:\n").lower().strip() #⬅️ 'O' not provided choice, doesnt match, loop moves onto 1-time task.
