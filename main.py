@@ -233,7 +233,7 @@ while True:
                         count_down -= 1         #⬅️ If the task doesnt match, counter counts down.
                 else:
                     """This 'else' should target task objects without a 'frequency'' attribute if user chooses to leave the frequency field empty."""
-                    if task.title == title_input and task.priority == priority_input:
+                    if task.title == title_input and task.priority == priority_input and frequency_input not in ["d", "w"]:
                         if task.done == False:
                             task.mark_done()
                             total_marked_done()
