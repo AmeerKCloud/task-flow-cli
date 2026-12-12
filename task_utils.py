@@ -24,6 +24,7 @@ def validate_priority(priority):
 
 
 def clean_title(title):
+    """Cleans the users title input; make it lower case & devoid of all spaces &/ or next line."""
     cleaned_title = title.lower().strip()
     return cleaned_title
 
@@ -135,6 +136,7 @@ def validate_input(input_prompt, num_choices_list):
 
 
 def random_motivational_quote():
+    """Prints random motivational quotes upon completion of a task & exiting program after completing tasks."""
     rand_quotes = ["You got this!!", "One step at a time!", "Do better!", "Don't quit now!", "You're almost there!", "Quitting is for losers"]
     rand_quote = random.choice(rand_quotes)
     print(rand_quote)
