@@ -142,6 +142,7 @@ def random_motivational_quote():
     print(rand_quote)
 
 def shuffle_tasks(tasks):
+    """Shuffles list of task"""
     random.shuffle(tasks)
 
 def file_handling(file_name, task_list, task_class, mode="r",):         #⬅️
